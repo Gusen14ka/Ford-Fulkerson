@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(FordFulkerson LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(FordFulkerson
+    main.cpp
+    include/Logger.hpp src/Logger.cpp
+    include/FordFulkerson.hpp src/FordFulkerson.cpp
+)
+
+target_include_directories(FordFulkerson PRIVATE include)

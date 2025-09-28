@@ -1,0 +1,6 @@
+Maximum flow: 5
+Flow matrix F:
+0 3 2 0 
+0 0 1 2 
+0 0 0 3 
+0 0 0 0 
