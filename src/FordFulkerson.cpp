@@ -3,10 +3,21 @@
 #include <limits>
 #include <vector>
 
+#include "Logger.hpp"
+
+#define LOG Logger::getInstance()
+
 std::pair<std::vector<std::vector<long>>, long> ford_fulkerson(
     std::vector<std::vector<long>> const & C, unsigned s, unsigned t)
 {
     unsigned p = C.size();
+
+    if (p <= 1) {
+        LOG.error("Given circuit consists of less than two elements.");
+
+        throw std::invalid_argument("Given circuit consists of less than two elements");
+    }
+
     const long INF = std::numeric_limits<long>::max();
     
     // Матрица максимального потока
@@ -97,5 +108,4 @@ std::pair<std::vector<std::vector<long>>, long> ford_fulkerson(
             }
         }
     }
-    
 }
